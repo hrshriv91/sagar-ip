@@ -1,0 +1,19 @@
+City,State,Year,Vehicle_Count_Lakhs,EV_Share_Percent,PM2_5,PM10,AQI
+Delhi,Delhi,2022,121.8,1.36,91,188,169
+Delhi,Delhi,2023,126.1,2.08,97,201,179
+Delhi,Delhi,2024,130.7,2.91,94,194,175
+Mumbai,Maharashtra,2022,44.5,0.83,39,89,98
+Mumbai,Maharashtra,2023,46.9,1.31,45,105,110
+Mumbai,Maharashtra,2024,49.2,1.89,42,96,104
+Bengaluru,Karnataka,2022,105.1,1.14,29,65,81
+Bengaluru,Karnataka,2023,111.8,1.91,33,73,88
+Bengaluru,Karnataka,2024,118.4,2.73,31,71,85
+Kolkata,West Bengal,2022,21.5,0.62,57,119,124
+Kolkata,West Bengal,2023,22.6,0.95,54,114,118
+Kolkata,West Bengal,2024,23.7,1.36,59,123,127
+Chennai,Tamil Nadu,2022,63.4,0.74,26,59,76
+Chennai,Tamil Nadu,2023,66.2,1.21,30,67,84
+Chennai,Tamil Nadu,2024,69.4,1.78,28,63,79
+Pune,Maharashtra,2022,34.8,1.03,35,78,92
+Pune,Maharashtra,2023,36.9,1.72,37,83,96
+Pune,Maharashtra,2024,39.0,2.44,40,91,102

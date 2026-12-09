@@ -1,0 +1,7 @@
+City,Mean_Vehicle_Count_Lakhs,Mean_EV_Share_Percent,Mean_PM2_5,Mean_PM10,Mean_AQI
+Delhi,126.2,2.12,94.0,194.33,174.33
+Kolkata,22.6,0.98,56.67,118.67,123.0
+Mumbai,46.87,1.34,42.0,96.67,104.0
+Pune,36.9,1.73,37.33,84.0,96.67
+Bengaluru,111.77,1.93,31.0,69.67,84.67
+Chennai,66.33,1.24,28.0,63.0,79.67
