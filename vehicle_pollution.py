@@ -52,6 +52,16 @@ def main(filename="vehicle_pollution_india.csv"):
     # Each city has one row per year. Find the mean of each measurement by city.
     city_summary = data.groupby("City")[measurements].mean().add_prefix("Mean_")
     city_summary = city_summary.sort_values("Mean_AQI", ascending=False)
+    cities = city_summary.index.sort_values()
+
+    # Assign each city a color so it is easy to recognize across charts.
+    palette = [
+        "#2455A4", "#147D71", "#B04152", "#7555A6", "#A55722", "#317348",
+        "#007DA6", "#A83E80", "#7E6A1F", "#6159C5", "#B95A35", "#3D6978"
+    ]
+    city_colors = {}
+    for position, city in enumerate(cities):
+        city_colors[city] = palette[position % len(palette)]
 
     print("Analysis of Vehicle Pollution in India")
     print("CBSE Class 12 Informatics Practices (065) | Illustrative sample data")
@@ -119,7 +129,7 @@ def main(filename="vehicle_pollution_india.csv"):
             print(city_summary.round(2).to_string())
 
         elif choice == "5":
-            print("Available cities:", ", ".join(city_summary.index.sort_values()))
+            print("Available cities:", ", ".join(cities))
             city = input("Enter a city: ").strip().title()
             city_rows = data[data["City"] == city].sort_values("Year")
             if city_rows.empty:
@@ -127,8 +137,9 @@ def main(filename="vehicle_pollution_india.csv"):
                 continue
 
             plt.figure(figsize=(8, 4.8))
-            plt.plot(city_rows["Year"], city_rows["AQI"], color="#2455a4",
-                     marker="o", linewidth=2, label="Annual average AQI", zorder=3)
+            plt.plot(city_rows["Year"], city_rows["AQI"], color=city_colors[city],
+                     marker="o", markerfacecolor="#FFD36A", markersize=8,
+                     linewidth=2, label="Annual average AQI", zorder=3)
             plt.xticks(city_rows["Year"])
             finish_chart(f"AQI over time in {city}", "Year", "AQI (index)", "y",
                          "aqi_trend.png")
@@ -143,7 +154,8 @@ def main(filename="vehicle_pollution_india.csv"):
             # Give city labels more room when the selected year has many cities.
             many_cities = len(year_rows) > 8
             plt.figure(figsize=(11, 5.6) if many_cities else (8, 4.8))
-            plt.bar(year_rows["City"], year_rows["EV_Share_Percent"], color="#147a69",
+            plt.bar(year_rows["City"], year_rows["EV_Share_Percent"],
+                    color=year_rows["City"].map(city_colors),
                     label="EV share", zorder=3)
             if many_cities:
                 plt.xticks(rotation=55, ha="right")
@@ -154,7 +166,8 @@ def main(filename="vehicle_pollution_india.csv"):
             # barh draws the first entry at the bottom, so sort from low to high.
             ranking = city_summary.sort_values("Mean_AQI")
             plt.figure(figsize=(8, 4.8))
-            plt.barh(ranking.index, ranking["Mean_AQI"], color="#9a4f28",
+            plt.barh(ranking.index, ranking["Mean_AQI"],
+                     color=ranking.index.map(city_colors),
                      label="Mean AQI across sample years", zorder=3)
             finish_chart("Average AQI by city", "Mean AQI (index)", "City", "x",
                          "average_aqi_by_city.png")
