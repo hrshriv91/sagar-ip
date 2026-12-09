@@ -38,6 +38,37 @@ def finish_chart(title, x_label, y_label, grid_axis, filename):
     plt.close()
 
 
+def draw_thank_you(frame):
+    """Draw one frame of the closing animation."""
+    plt.clf()
+    title_size = 32 + 2 * min(frame, 5)
+    plt.figtext(0.5, 0.6, "Thank you!", ha="center", va="center",
+                color="white", fontsize=title_size, weight="bold")
+    plt.figtext(0.5, 0.43, "Analysis of Vehicle Pollution in India",
+                ha="center", va="center", color="#D0DAE8", fontsize=12)
+
+    # Move the highlight from one dot to the next on each frame.
+    for dot in range(3):
+        color = "#FFD36A" if dot == frame % 3 else "#556985"
+        plt.figtext(0.44 + 0.06 * dot, 0.28, "\u25cf", ha="center",
+                    va="center", color=color, fontsize=13)
+
+
+def show_thank_you():
+    """Play the closing animation in a Matplotlib window."""
+    if plt.get_backend().lower() == "agg":
+        return
+
+    window_name = "Thank you!"
+    plt.figure(window_name, figsize=(6.4, 3.6), facecolor="#14233D")
+    for frame in range(9):
+        if not plt.fignum_exists(window_name):
+            break
+        draw_thank_you(frame)
+        plt.pause(0.24)
+    plt.close(window_name)
+
+
 def main(filename="vehicle_pollution_india.csv"):
     # Run the program from the folder containing the input CSV.
     try:
@@ -76,7 +107,7 @@ def main(filename="vehicle_pollution_india.csv"):
 6. Bar chart of EV share by city for one year
 7. Horizontal bar chart of average AQI by city
 8. Export city-wise averages to CSV
-0. Exit""")
+0. Thank you!""")
         choice = input("Enter your choice: ").strip()
 
         if choice == "1":
@@ -178,7 +209,8 @@ def main(filename="vehicle_pollution_india.csv"):
             print("Saved city_summary.csv")
 
         elif choice == "0":
-            print("Project closed.")
+            print("Thank you for using the project!")
+            show_thank_you()
             break
 
         else:
